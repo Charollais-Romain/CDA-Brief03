@@ -1,4 +1,6 @@
-* { box-sizing: border-box; }
+* {
+  box-sizing: border-box;
+}
 
 body {
   display: flex;
@@ -20,7 +22,9 @@ body {
   border-bottom: 1px solid #d5e0eb;
 }
 
-.barre, nav, .filtre {
+.barre,
+nav,
+.filtre {
   display: flex;
   align-items: center;
   flex-wrap: wrap;
@@ -32,14 +36,25 @@ body {
   padding-block: 0.95rem;
 }
 
-.marque, nav a {
+.marque,
+nav a {
   color: inherit;
   text-decoration: none;
 }
 
-.marque, [aria-current="page"] { font-weight: 700; }
-nav a:hover, [aria-current="page"] { text-decoration: underline; }
-main { padding-block: 2rem; }
+.marque,
+[aria-current="page"] {
+  font-weight: 700;
+}
+
+nav a:hover,
+[aria-current="page"] {
+  text-decoration: underline;
+}
+
+main {
+  padding-block: 2rem;
+}
 
 .intro {
   margin-bottom: 1.75rem;
@@ -74,7 +89,9 @@ h1 {
   margin: 0.75rem 0 0;
 }
 
-h2 { margin: 0 0 0.75rem; }
+h2 {
+  margin: 0 0 0.75rem;
+}
 
 .indicateurs {
   display: grid;
@@ -83,14 +100,22 @@ h2 { margin: 0 0 0.75rem; }
   margin: 0;
 }
 
-.indicateurs div, .bloc, .tableau {
+.indicateurs div,
+.bloc,
+.tableau {
   border: 1px solid #d5e0eb;
   border-radius: 0.7rem;
   background: #fff;
 }
 
-.indicateurs div, .bloc { padding: 1rem 1.25rem; }
-.bloc p { max-width: 68ch; }
+.indicateurs div,
+.bloc {
+  padding: 1rem 1.25rem;
+}
+
+.bloc p {
+  max-width: 68ch;
+}
 
 dd {
   margin: 0;
@@ -108,9 +133,17 @@ select {
   font: inherit;
 }
 
-.etat { margin: 0; }
-.etat:not(:empty) { margin-block: 0.65rem; }
-.tableau { overflow: visible; }
+.etat {
+  margin: 0;
+}
+
+.etat:not(:empty) {
+  margin-block: 0.65rem;
+}
+
+.tableau {
+  overflow: visible;
+}
 
 table {
   width: 100%;
@@ -118,13 +151,19 @@ table {
   border-collapse: collapse;
 }
 
-th, td {
+th,
+td {
   padding: 0.65rem 0.9rem;
   text-align: left;
 }
 
-thead { background: #e2edf4; }
-tbody tr:nth-child(even) { background: #f5f8fb; }
+thead {
+  background: #e2edf4;
+}
+
+tbody tr:nth-child(even) {
+  background: #f5f8fb;
+}
 
 .pied {
   margin-top: auto;
@@ -133,4 +172,57 @@ tbody tr:nth-child(even) { background: #f5f8fb; }
   background: #fff;
   color: #484a4b;
   font-size: 0.9rem;
+}
+
+
+.presentation .intro p,
+.presentation .bloc p {
+  max-width: none;
+}
+
+.presentation .indicateurs div {
+  text-align: center;
+  color: #12516b;
+  font-weight: 700;
+  font-size: 1rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.presentation .conclusion {
+  text-align: center;
+  color: #12516b;
+  margin-top: 1.5rem;
+  font-size: 0.85rem;
+}
+
+@media (max-width: 600px) {
+
+  .presentation {
+    width: calc(100% - 1.5rem);
+  }
+
+  .presentation h1,
+  .presentation h2 {
+    text-align: center;
+  }
+
+  .barre {
+    flex-direction: column;
+    align-items: center;
+  }
+
+  .barre nav {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    text-align: center;
+    width: 100%;
+    gap: 0.5rem;
+  }
+
+  .barre .marque {
+    width: 100%;
+    text-align: center;
+  }
 }

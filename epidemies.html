@@ -15,6 +15,7 @@
         <a href="index.html">Accueil</a>
         <a href="epidemies.html" aria-current="page">Épidémies</a>
         <a href="simulation.html">Simulation</a>
+         <a href="presentation.html">Présentation</a>
       </nav>
     </div>
   </header>
@@ -32,6 +33,15 @@
         <option value="Active">Actives</option>
         <option value="Terminée">Terminées</option>
       </select>
+      <label for="zone">Filtrer par zones</label>
+      <select id="zone" disabled>
+        <option value="Toutes">Toutes les zones</option>
+        <option value="Europe de l’Est">Europe de l’Est</option>
+        <option value="Europe de l’Ouest">Europe de l’Ouest</option>
+        <option value="Europe centrale">Europe centrale</option>
+        <option value="Europe du Nord">Europe du Nord</option>
+        <option value="Europe du Sud">Europe du Sud</option>
+      </select>
     </div>
     <p id="etat" class="etat" role="status"></p>
     <noscript><p>Activez JavaScript pour afficher les signalements.</p></noscript>
@@ -42,6 +52,7 @@
           <tr>
             <th scope="col">Épidémie</th>
             <th scope="col">Zone géographique</th>
+            <th scope="col">Nombre d’infectés</th>
             <th scope="col">Début</th>
             <th scope="col">Fin</th>
             <th scope="col">Statut</th>

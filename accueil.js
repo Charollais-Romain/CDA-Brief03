@@ -1,12 +1,13 @@
 function afficherIndicateurs(epidemies) {
   let totalActives = 0;
+  let totalInfectes = 0;
   const zones = [];
 
   for (let i = 0; i < epidemies.length; i++) {
     const epidemie = epidemies[i];
 
     // Une date de fin nulle indique que l’épidémie est encore active.
-    if (epidemie.dateFin !== null) {
+    if (epidemie.dateFin === null) {
       totalActives++;
     }
 
@@ -14,10 +15,13 @@ function afficherIndicateurs(epidemies) {
     if (!zones.includes(epidemie.zone)) {
       zones.push(epidemie.zone);
     }
+
+    totalInfectes += epidemie.nombreInfectes;
   }
 
   document.querySelector('#total-epidemies').textContent = epidemies.length;
   document.querySelector('#total-actives').textContent = totalActives;
+  document.querySelector('#total-infectes').textContent = totalInfectes;
   document.querySelector('#total-zones').textContent = zones.length;
 }
 
