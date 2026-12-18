@@ -1,4 +1,5 @@
 const filtre = document.querySelector('#statut');
+const filtreZone = document.querySelector('#zone');
 const tableau = document.querySelector('#lignes-epidemies');
 const etat = document.querySelector('#etat');
 let epidemies = [];
@@ -11,6 +12,7 @@ function afficherEpidemies() {
   for (let i = 0; i < epidemies.length; i++) {
     const epidemie = epidemies[i];
     let statut = 'Terminée';
+    let zone = epidemie.zone;
     let dateFin = epidemie.dateFin;
 
     if (dateFin === null) {
@@ -22,9 +24,13 @@ function afficherEpidemies() {
       continue;
     }
 
+    if (filtreZone.value !== 'Toutes' && filtreZone.value !== epidemie.zone) {
+      continue;
+    }
+
     const ligne = document.createElement('tr');
     // L’ordre des valeurs correspond à celui des colonnes définies dans le HTML.
-    const valeurs = [epidemie.nom, epidemie.zone, epidemie.nombreInfectes, epidemie.dateDebut, dateFin, statut];
+    const valeurs = [epidemie.nom, zone, epidemie.nombreInfectes, epidemie.dateDebut, dateFin, statut];
     for (let j = 0; j < valeurs.length; j++) {
       const cellule = document.createElement('td');
       cellule.textContent = valeurs[j];
@@ -58,6 +64,7 @@ async function chargerEpidemies() {
 
     afficherEpidemies();
     filtre.disabled = false;
+    filtreZone.disabled = false;
   } catch {
     etat.textContent = 'Impossible de charger les données épidémiologiques.';
   }
@@ -65,4 +72,5 @@ async function chargerEpidemies() {
 
 // Le filtre utilise les données déjà chargées dans le navigateur.
 filtre.addEventListener('change', afficherEpidemies);
+filtreZone.addEventListener('change', afficherEpidemies);
 chargerEpidemies();
