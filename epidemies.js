@@ -15,10 +15,10 @@ function afficherEpidemies() {
 
     if (dateFin === null) {
       statut = 'Active';
-      //dateFin = '—';
+      dateFin = '—';
     }
 
-    if (filtre.value !== 'Toutes' && filtre.value === statut) {
+    if (filtre.value !== 'Toutes' && filtre.value !== statut) {
       continue;
     }
 
