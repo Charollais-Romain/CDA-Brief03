@@ -10,12 +10,12 @@ function afficherEpidemies() {
 
   for (let i = 0; i < epidemies.length; i++) {
     const epidemie = epidemies[i];
-    let statut = 'Active';
+    let statut = 'Terminée';
     let dateFin = epidemie.dateFin;
 
     if (dateFin === null) {
-      statut = 'Terminée';
-      dateFin = '—';
+      statut = 'Active';
+      //dateFin = '—';
     }
 
     if (filtre.value !== 'Toutes' && filtre.value === statut) {
